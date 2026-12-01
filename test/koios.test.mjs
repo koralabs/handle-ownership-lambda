@@ -33,6 +33,33 @@ test('current unique asset output supplies its datum; absent, ambiguous and wron
   } finally { globalThis.fetch = original; }
 });
 
+test('Koios rate limits hold retries and other ownership reads until Retry-After expires', async () => {
+  const original = globalThis.fetch;
+  const dispatchTimes = [];
+  let firstDispatch;
+  const dispatched = new Promise((resolve) => { firstDispatch = resolve; });
+  try {
+    globalThis.fetch = async (url) => {
+      dispatchTimes.push(Date.now());
+      if (dispatchTimes.length === 1) {
+        firstDispatch();
+        return new Response('{}', { status: 429, headers: { 'Retry-After': '1' } });
+      }
+      return Response.json(url.includes('/asset_utxos') ? [utxo] : [{ address, utxo_set: [] }]);
+    };
+    const assetRead = getAssetUtxo(policy + name);
+    await dispatched;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    const addressRead = getAddressInfo(address);
+    const [assetResult, addressResult] = await Promise.all([assetRead, addressRead]);
+    assert.equal(assetResult.ok, true);
+    assert.equal(addressResult.ok, true);
+    assert.deepEqual(addressResult.data.amount, []);
+    assert.equal(dispatchTimes.length, 3);
+    assert.ok(dispatchTimes.slice(1).every((time) => time - dispatchTimes[0] >= 1000), `Koios was called before the one-second hold expired: ${dispatchTimes}`);
+  } finally { globalThis.fetch = original; }
+});
+
 test('address balance reflects current assets and rejects missing or failed reads', async () => {
   const original = globalThis.fetch;
   let response = [{ address, utxo_set: [{ asset_list: [asset] }, { asset_list: [{ ...asset, quantity: '2' }] }] }];
