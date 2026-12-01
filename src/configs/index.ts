@@ -7,7 +7,7 @@ export const {
   NETWORK = '',
   KORA_USER_AGENT = '',
   HANDLE_ME_API_KEY = '',
-  BLOCKFROST_API_KEY = '',
+  KOIOS_API_BEARER_TOKEN = '',
   PINATA_API_KEY = '',
   PINATA_API_SECRET = '',
 } = process.env;

@@ -19,7 +19,7 @@ import {
 } from '../configs/index.js';
 import { convertError } from '../errors/index.js';
 import { fetchApi } from './api.js';
-import { getAssetUtxo } from './blockfrost.js';
+import { getAssetUtxo } from './koios.js';
 import {
   getAdminCredentialsFromPZSettingsDatum,
   getCustomDollarSymbolFromDatum,
@@ -271,7 +271,7 @@ export const fetchCustomDollarSymbol = async (
       }
     }
     return Ok(undefined);
-  } catch {
-    return Ok(undefined);
+  } catch (err) {
+    return Err(convertError(err));
   }
 };
