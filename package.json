@@ -16,10 +16,10 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@blockfrost/blockfrost-js": "^5.7.0",
     "@helios-lang/uplc": "^0.7.10",
     "@koralabs/kora-labs-common": "^6.21.6",
     "axios": "^1.7.9",
+    "bech32": "^2.0.0",
     "blockstore-core": "^5.0.2",
     "cross-fetch": "^4.0.0",
     "flatted": "^3.3.2",
