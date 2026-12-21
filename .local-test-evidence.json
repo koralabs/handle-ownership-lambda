@@ -1,6 +1,6 @@
 {
-  "commit": "66743e2fc8effbc01aa7707af72252b5776518d2",
+  "commit": "55e5b827ea740b35cf8840982cd3b95fc11f9f64",
   "result": "pass",
-  "command": "scripts/local-tests.sh",
-  "at": "2026-11-04T19:40:01Z"
+  "command": "bash -c npm test && npx tsc --noEmit",
+  "at": "2026-12-21T20:10:58Z"
 }
